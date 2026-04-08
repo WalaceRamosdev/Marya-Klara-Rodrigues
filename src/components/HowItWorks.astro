@@ -1,0 +1,146 @@
+---
+const steps = [
+  {
+    title: "Primeiro Contato",
+    description: "Conversamos brevemente para entender sua necessidade e alinhar as expectativas para o início do processo."
+  },
+  {
+    title: "Sessão Inicial",
+    description: "Um momento para você contar sua história, identificar objetivos e sentir se há conexão com meu modo de trabalho."
+  },
+  {
+    title: "Processo Terapêutico",
+    description: "Sessões semanais de 50 minutos, focadas em estratégias práticas e reflexões profundas baseadas na TCC."
+  },
+  {
+    title: "Evolução e Alta",
+    description: "À medida que você ganha autonomia e atinge seus objetivos, reavaliamos a frequência até a conclusão da terapia."
+  }
+];
+---
+<section id="como-funciona" class="how-it-works section-padding">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Como funciona o atendimento</h2>
+      <p class="section-description">O processo terapêutico é uma parceria baseada na ética, no sigilo e no compromisso com o seu desenvolvimento.</p>
+    </div>
+    
+    <div class="steps-container">
+      {steps.map((step, index) => (
+        <div class="step-item">
+          <div class="step-number">{index + 1}</div>
+          <div class="step-content">
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    
+    <div class="modalities">
+      <div class="modality-card">
+        <h3>Atendimento Online</h3>
+        <p>Realizado via plataformas seguras de vídeo, oferecendo flexibilidade e conforto de onde você estiver.</p>
+      </div>
+      <div class="modality-card">
+        <h3>Atendimento Presencial</h3>
+        <p>Em consultório acolhedor preparado para oferecer privacidade e segurança em cada encontro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how-it-works {
+    background-color: var(--color-bg);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .steps-container {
+    max-width: 800px;
+    margin: 0 auto 5rem;
+    position: relative;
+  }
+
+  .steps-container::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 40px;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--color-accent);
+  }
+
+  .step-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .step-number {
+    width: 42px;
+    height: 42px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .step-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-content p {
+    color: var(--color-text-light);
+  }
+
+  .modalities {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .modality-card {
+    background-color: var(--color-card-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px dashed var(--color-primary);
+  }
+
+  .modality-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .modalities {
+      grid-template-columns: 1fr;
+    }
+    
+    .steps-container::before {
+      left: 17px;
+    }
+    
+    .step-item {
+      gap: 1.5rem;
+    }
+
+    .step-number {
+      width: 36px;
+      height: 36px;
+    }
+  }
+</style>

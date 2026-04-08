@@ -1,0 +1,107 @@
+---
+const faqs = [
+  {
+    question: "Como funciona a primeira sessão?",
+    answer: "A primeira sessão é um momento de acolhimento e escuta. Você poderá falar sobre o que te trouxe à terapia e seus objetivos. Eu explicarei minha forma de trabalhar e alinharemos como as sessões seguintes acontecerão."
+  },
+  {
+    question: "Preciso saber exatamente o que dizer ao chegar?",
+    answer: "Não se preocupe com isso. Muitas pessoas chegam sem saber por onde começar. Meu papel é guiar a conversa e fazer perguntas que ajudem você a organizar seus pensamentos e sentimentos."
+  },
+  {
+    question: "A terapia é indicada para mim?",
+    answer: "Se você sente desconforto emocional, dificuldade de lidar com pensamentos, estresse excessivo ou apenas deseja se conhecer melhor, a terapia pode ser muito benéfica. Ela é um processo de cuidado para qualquer pessoa que busca evolução."
+  },
+  {
+    question: "O atendimento online é tão eficaz quanto o presencial?",
+    answer: "Sim, diversos estudos comprovam que a eficácia é equivalente. O atendimento online mantém todo o sigilo e qualidade técnica, com a vantagem da flexibilidade de horários e a eliminação do deslocamento."
+  },
+  {
+    question: "Quanto tempo dura o processo terapêutico?",
+    answer: "Isso varia muito para cada pessoa, pois depende da complexidade da demanda e da evolução do paciente. O foco na TCC é dar autonomia ao paciente o mais breve possível, com reavaliações constantes do progresso."
+  }
+];
+---
+<section id="faq" class="faq-section section-padding">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Perguntas Frequentes</h2>
+      <p>Tire suas dúvidas sobre como iniciar sua jornada terapêutica.</p>
+    </div>
+    
+    <div class="faq-list">
+      {faqs.map(faq => (
+        <details class="faq-item">
+          <summary class="faq-question">
+            {faq.question}
+            <span class="icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>{faq.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    background-color: var(--color-bg);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 0;
+  }
+
+  .faq-question {
+    list-style: none;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    transition: var(--transition-smooth);
+    color: var(--color-text-dark);
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question:hover {
+    color: var(--color-primary);
+  }
+
+  .faq-item[open] .faq-question {
+    color: var(--color-primary);
+  }
+
+  .faq-item[open] .icon {
+    transform: rotate(45deg);
+  }
+
+  .icon {
+    font-size: 1.5rem;
+    transition: var(--transition-smooth);
+  }
+
+  .faq-answer {
+    padding: 0 0 1.5rem 0;
+    color: var(--color-text-light);
+    line-height: 1.6;
+  }
+</style>

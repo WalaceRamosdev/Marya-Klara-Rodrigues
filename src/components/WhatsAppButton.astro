@@ -1,0 +1,65 @@
+---
+---
+<a href="https://wa.me/5500000000000" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+  <svg width="35" height="35" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.767 5.767 0 1.258.405 2.422 1.096 3.367l-.828 3.023 3.091-.811c.905.524 1.954.823 3.075.823 3.181 0 5.767-2.586 5.767-5.767 0-3.181-2.586-5.767-5.767-5.767zm3.391 8.24c-.131.37-1.11 1.066-1.503 1.119-.393.053-.787.053-1.18-.053-.393-.106-1.574-.636-2.624-1.59-.83-.755-1.391-1.683-1.547-1.948-.156-.265-.016-.407.116-.54.119-.119.262-.305.393-.45.131-.146.175-.251.262-.424.087-.172.044-.318-.022-.45-.065-.132-.589-1.417-.808-1.948-.214-.524-.43-.45-.589-.45h-.503c-.175 0-.458.066-.7.318-.241.251-.911.891-.911 2.167 0 1.276.927 2.507 1.058 2.684.131.177 1.83 2.793 4.432 3.921.618.268 1.103.428 1.481.548.625.199 1.192.171 1.64.103.5-.075 1.543-.63 1.761-1.242.219-.613.219-1.139.153-1.242-.066-.104-.241-.17-.503-.302zM12 2C6.477 2 2 6.477 2 12c0 1.891.528 3.655 1.446 5.162L2 22l4.981-1.309C8.384 21.408 9.15 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"></path>
+  </svg>
+  <span class="tooltip">Agendar conversa</span>
+</a>
+
+<style>
+  .whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 9999;
+    transition: var(--transition-smooth);
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    background-color: #128C7E;
+  }
+
+  .tooltip {
+    position: absolute;
+    right: 80px;
+    background-color: var(--color-text-dark);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+  }
+
+  .whatsapp-float:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-10px);
+  }
+
+  @media (max-width: 768px) {
+    .whatsapp-float {
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+    }
+    
+    .tooltip {
+      display: none;
+    }
+  }
+</style>

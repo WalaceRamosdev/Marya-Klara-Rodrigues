@@ -1,0 +1,234 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+---
+<header class="header">
+  <div class="container header-container">
+    <a href="/" class="logo">
+      <span>Klara</span> Rodrigues
+    </a>
+    
+    <nav class="nav-desktop">
+      <ul class="nav-list">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#atendimento">Atendimento</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    
+    <div class="header-actions-desktop">
+      <ThemeToggle />
+      <a href="https://wa.me/5500000000000" class="btn btn-primary nav-cta">Agendar Consulta</a>
+    </div>
+    
+    <button class="mobile-menu-btn" aria-label="Abrir menu" id="mobile-menu-open">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+    <div class="mobile-menu-content">
+      <div class="mobile-menu-header">
+        <a href="/" class="logo"><span>Klara</span> Rodrigues</a>
+        <button class="close-menu" id="mobile-menu-close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <nav class="nav-mobile">
+        <ul class="nav-list-mobile">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#atendimento">Atendimento</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      
+      <div class="mobile-menu-footer">
+        <div class="theme-switch-wrapper">
+          <span>Alternar tema</span>
+          <ThemeToggle />
+        </div>
+        <a href="https://wa.me/5500000000000" class="btn btn-primary w-full">Agendar Consulta</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const overlay = document.getElementById('mobile-menu-overlay');
+  const links = document.querySelectorAll('.nav-list-mobile a');
+
+  const toggleMenu = () => {
+    if (overlay) {
+      overlay.classList.toggle('active');
+      document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+    }
+  };
+
+  if (openBtn) openBtn.addEventListener('click', toggleMenu);
+  if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+  
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      if (overlay) {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: var(--color-card-bg);
+    box-shadow: 0 2px 10px var(--shadow-card);
+    padding: 1rem 0;
+  }
+
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .logo span {
+    color: var(--color-text-dark);
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .nav-list a {
+    font-weight: 500;
+    color: var(--color-text-light);
+  }
+
+  .nav-list a:hover {
+    color: var(--color-primary);
+  }
+
+  .header-actions-desktop {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nav-cta {
+    padding: 0.5rem 1.5rem;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-text-dark);
+    cursor: pointer;
+  }
+
+  /* Mobile Menu Styles */
+  .mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-bg);
+    z-index: 2000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .mobile-menu-overlay.active {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 2rem;
+  }
+
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+
+  .close-menu {
+    background: none;
+    border: none;
+    color: var(--color-text-dark);
+    cursor: pointer;
+  }
+
+  .nav-list-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .nav-list-mobile a {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    color: var(--color-text-dark);
+  }
+
+  .mobile-menu-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .theme-switch-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .theme-switch-wrapper span {
+    font-weight: 600;
+    color: var(--color-text-dark);
+  }
+
+  .w-full {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .nav-desktop, .header-actions-desktop {
+      display: none;
+    }
+    
+    .mobile-menu-btn {
+      display: block;
+    }
+  }
+</style>

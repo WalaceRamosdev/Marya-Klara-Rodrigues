@@ -1,0 +1,149 @@
+:root {
+  /* Common */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --color-white: #FFFFFF;
+}
+
+:root, [data-theme="light"] {
+  --color-bg: #FCF9F7;
+  --color-primary: #8BA888;
+  --color-secondary: #D4A373;
+  --color-accent: #E9EDC9;
+  --color-text-dark: #2D312E;
+  --color-text-light: #5B625E;
+  --color-border: #E5E7EB;
+  --color-card-bg: #FFFFFF;
+  --color-footer-bg: #2D312E;
+  --color-footer-bottom-bg: #232624;
+  --color-footer-text: #F5F1EE;
+  --gradient-hero: linear-gradient(135deg, #FCF9F7 0%, #F5F1EE 100%);
+  --shadow-primary: rgba(139, 168, 136, 0.3);
+  --shadow-card: rgba(0,0,0,0.05);
+}
+
+[data-theme="dark"] {
+  --color-bg: #1A1C1A;
+  --color-primary: #A3C1A0; /* Lighter version for dark mode */
+  --color-secondary: #E5B78A;
+  --color-accent: #2D312E;
+  --color-text-dark: #F5F1EE;
+  --color-text-light: #AAB0AD;
+  --color-border: #333835;
+  --color-card-bg: #232623;
+  --color-footer-bg: #121412;
+  --color-footer-bottom-bg: #0A0B0A;
+  --color-footer-text: #F5F1EE;
+  --gradient-hero: linear-gradient(135deg, #1A1C1A 0%, #232623 100%);
+  --shadow-primary: rgba(163, 193, 160, 0.1);
+  --shadow-card: rgba(0,0,0,0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-smooth);
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Base Layout Classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-sm);
+}
+
+.section-padding {
+  padding: var(--spacing-lg) 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: var(--spacing-md) 0;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-primary);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn-whatsapp {
+  background-color: #25D366;
+  color: white;
+}
+
+.btn-whatsapp:hover {
+  background-color: #128C7E;
+  transform: translateY(-2px);
+}

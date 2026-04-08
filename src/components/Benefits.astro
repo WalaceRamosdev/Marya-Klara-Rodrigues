@@ -1,0 +1,101 @@
+---
+const benefits = [
+  "Maior compreensão sobre suas emoções e reações",
+  "Ferramentas práticas para lidar com pensamentos intrusivos",
+  "Melhora na qualidade do sono e redução do estresse",
+  "Desenvolvimento de uma autoestima mais sólida",
+  "Clareza para tomar decisões alinhadas aos seus valores",
+  "Fortalecimento de recursos internos para lidar com crises"
+];
+---
+<section class="benefits section-padding">
+  <div class="container benefits-container">
+    <div class="benefits-text">
+      <h2 class="section-title">O que a terapia pode proporcionar?</h2>
+      <p>Embora cada jornada seja única e não existam promessas de cura imediata, o processo terapêutico fundamentado na ciência oferece ganhos reais para sua saúde mental:</p>
+      
+      <ul class="benefits-list">
+        {benefits.map(benefit => (
+          <li>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>{benefit}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    
+    <div class="benefits-image">
+      <img src="/profissional/psicologa_acolhedora_1.png" alt="Acolhimento e Autoconhecimento" class="img-fluid" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefits {
+    background-color: var(--color-bg);
+  }
+
+  .benefits-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .benefits-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .benefits-text p {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    margin-bottom: 2.5rem;
+  }
+
+  .benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .benefits-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 1.05rem;
+    color: var(--color-text-dark);
+    font-weight: 500;
+  }
+
+  .benefits-list li svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+  }
+
+  .benefits-image img {
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  @media (max-width: 992px) {
+    .benefits-container {
+      grid-template-columns: 1fr;
+    }
+    
+    .benefits-image {
+      order: 2;
+    }
+    
+    .benefits-text {
+      order: 1;
+    }
+  }
+</style>

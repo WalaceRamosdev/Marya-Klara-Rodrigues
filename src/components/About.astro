@@ -1,0 +1,153 @@
+---
+---
+<section id="sobre" class="about section-padding">
+  <div class="container about-container">
+    <div class="about-image">
+      <img src="/profissional/psicologa_acolhedora_2.png" alt="Klara Rodrigues - Psicóloga Clínica" class="profile-img" />
+      <div class="about-badge">
+        <span class="numbers">10+</span>
+        <span class="text">Anos de Experiência</span>
+      </div>
+    </div>
+    
+    <div class="about-text">
+      <h2 class="section-title">Olá, eu sou Klara Rodrigues</h2>
+      <p class="intro">Psicóloga Clínica e Organizacional (CRP: 05/123456)</p>
+      
+      <div class="content">
+        <p>Acredito que a terapia não é apenas sobre tratar sintomas, mas sobre construir uma vida que faça sentido para você. Em um mundo cada vez mais acelerado, encontrar um espaço de pausa e acolhimento é fundamental.</p>
+        <p>Meu trabalho é fundamentado na <strong>Terapia Cognitivo-Comportamental (TCC)</strong>, uma abordagem prática e colaborativa. Juntos, vamos identificar padrões de pensamento e comportamento que podem estar limitando seu bem-estar, buscando ferramentas reais para lidar com os desafios do dia a dia.</p>
+        <p>Ajudo adultos a navegarem pela ansiedade, pelo estresse da vida profissional e pela busca por um autoconhecimento mais profundo. Minha missão é oferecer uma escuta ética, humana e sem julgamentos, onde você se sinta seguro para ser quem realmente é.</p>
+      </div>
+      
+      <div class="about-features">
+        <div class="feature">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>Abordagem baseada em evidências</span>
+        </div>
+        <div class="feature">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>Acolhimento humanizado</span>
+        </div>
+        <div class="feature">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>Sigilo e ética profissional</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background-color: var(--color-bg);
+  }
+
+  .about-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-image {
+    position: relative;
+  }
+
+  .profile-img {
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    background-color: #f0f0f0;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    padding: 1.5rem;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 30px var(--shadow-primary);
+  }
+
+  .about-badge .numbers {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .about-badge .text {
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .intro {
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+  }
+
+  .content p {
+    margin-bottom: 1.5rem;
+    color: var(--color-text-light);
+  }
+
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text-dark);
+    font-weight: 600;
+  }
+
+  .feature svg {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 992px) {
+    .about-container {
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+    
+    .about-image {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .about-badge {
+      right: 0;
+    }
+  }
+</style>
